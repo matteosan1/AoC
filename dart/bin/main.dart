@@ -4,10 +4,12 @@ import 'package:aoc/base/day.dart';
 // dart run bin/main.dart --year 2023 --day 1
 import 'package:aoc/solutions/2015/registry.dart' as year2015;
 import 'package:aoc/solutions/2025/registry.dart' as year2025;
+import 'package:aoc/solutions/2026/registry.dart' as year2026;
 
 final Map<int, Map<int, Day Function()>> masterRegistry = {
   2015: year2015.solutions2015,
   2025: year2025.solutions2025,
+  2026: year2026.solutions2026,
 };
 
 void main(List<String> arguments) {
