@@ -66,25 +66,3 @@ class Day12 extends Day {
     return minLength;
   }
 }
-
-
-
-Again consider the example from above:
-
-Sabqponm
-abcryxxl
-accszExk
-acctuvwj
-abdefghi
-
-Now, there are six choices for starting position (five marked a, plus the square marked S that counts as being at elevation a). If you start at the bottom-left square, you can reach the goal most quickly:
-
-...v<<<<
-...vv<<^
-...v>E^^
-.>v>>>^^
->^>>>>>^
-
-This path reaches the goal in only 29 steps, the fewest possible.
-
-What is the fewest steps required to move starting from any square with elevation a to the location that should get the best signal?
