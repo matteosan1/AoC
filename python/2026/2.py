@@ -2,75 +2,56 @@ import time, re
 
 from utils import readInput
 
-def loadInput(filename: str) -> list[list[int]]:
-    lines = readInput(filename)
-    ranges = [list(map(int, r.split("-"))) for r in lines[0].split(",")]
-    return ranges
+mapping = {'r':0, 'o':1, 'y':2, 'g':3, 'b':4, 'v':5}
+
+def loadInput(filename: str) -> list[int]:
+    lines = readInput(filename)    
+    program = [0]
+    for code in lines[0]:
+      program.append(mapping[code])
+    return program
     
-# def find_repeated_sequence_numbers(start: int, end: int) -> list[int]:
-#     matching_numbers = []
+def part1(program: list[int]) -> None:
+    distance = program[0]
+    
+    for i in range(1, len(program)):
+        diff = program[i] - program[i-1]
+        if diff <= 0: distance += len(mapping)
+        distance += diff
 
-#     for n in range(start, end + 1):
-#         s = str(n)
-#         length = len(s)
-        
-#         if length % 2 == 0:
-#             half_length = length // 2
+    print (f"🎄 Part 1: {distance}")
 
-#             first_half = s[:half_length]
-#             second_half = s[half_length:]
+def part2(program: list[int]) -> None:
+    occurrencies = [0 for _ in range(len(mapping))]
+   
+    for n in program: occurrencies[n] += 1
+    
+    current = 0
+    occurrencies[0] -= 1
+    distance = current
+    prev = current
 
-#             if first_half == second_half:
-#                 matching_numbers.append(n)
+    for i in range(1, len(program)):
+        while occurrencies[current] == 0:
+            current = (current - 1) % len(mapping)
+        occurrencies[current] -= 1
 
-#     return matching_numbers
+        diff = current - prev
+        if diff <= 0: diff += len(mapping)
+        distance += diff
+        prev = current
 
-def part1(ranges: list[list[int]]) -> None:
-    invalid = 0 
-    for i in range(1, 100_000):
-        candidate = int(str(i) * 2)
-        for lower, upper in ranges:
-            if lower <= candidate <= upper:
-                invalid += candidate
-                break
-    print (f"🎄 Part 1: {invalid}")
-
-# repeated = re.compile(r"^(..*?)\1{1,}$")
-
-# def find_invalid_numbers_in_range(start: int, end: int) -> list[int]:
-#     invalid_numbers = []
-#     for n in range(start, end + 1):
-#         s = str(n)
-#         length = len(s)
-
-#         if length < 2:
-#             continue
-#         if repeated.match(s) is not None:
-#             invalid_numbers.append(n)
-#     return invalid_numbers
-
-def part2(ranges: list[list[int]]) -> None:
-    invalid = set()
-    for i in range(1, 100_000):
-        for repeat in range(2, 11):
-            candidate = int(str(i) * repeat)
-            if candidate > 10_000_000_000:
-                break
-            for lower, upper in ranges:
-                if lower <= candidate <= upper:
-                    invalid.add(candidate)
-                    break
-    print (f"🎄🎅 Part 2: {sum(invalid)}")
+    print (f"🎄🎅 Part 2: {distance}")
 
 def main():
-    title = "Day 2: Gift Shop"
+    title = "Day 2: Fulminating Farmland"
     sub = "❄ "*(len(title)//2-1+2)
 
     print()
     print(f" {title} ")
     print(sub)
     
-    inputs = loadInput("input_2.txt")
+    inputs = loadInput(r"..\..\dart\lib\inputs\2026\day02.txt")
     
     t0 = time.perf_counter()
     part1(inputs)
@@ -82,3 +63,46 @@ def main():
 
 if __name__ == "__main__":
     main()
+
+
+
+#   @override
+#   Object? part1(covariant List<int> program) {    
+#     int distance = program[0];
+    
+#     for (int i=1; i<program.length; i++) {
+#       final diff = program[i] - program[i-1];
+#       if (diff <= 0) distance += mapping.length;
+#       distance += diff;
+#     }
+#     return distance;
+#   }
+
+#   @override
+#   Object? part2(covariant List<int> input) {
+#     final int k = mapping.length;
+#     List<int> occurrencies = List<int>.filled(k, 0);
+    
+#     for (final n in input) {
+#       occurrencies[n] += 1;
+#     }
+    
+#     int current = 0;    
+#     occurrencies[0]--;
+#     int distance = current;
+#     int prev = current;
+
+#     for (int i=1; i<input.length; i++) {
+#       while (occurrencies[current] == 0) {
+#         current = (current - 1) % k;
+#       }
+#       occurrencies[current]--;
+
+#       int diff = current - prev;
+#       if (diff <= 0) diff += k;
+#       distance += diff;
+#       prev = current;
+#     }
+#     return distance;
+#   }
+# }
