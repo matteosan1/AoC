@@ -1,4 +1,4 @@
-class Point {
+class Point implements Comparable<Point>{
   final int x;
   final int y;
 
@@ -8,6 +8,15 @@ class Point {
   Point operator -(Point other) => Point(x - other.x, y - other.y);
 
   Point scale(int scalar) => Point(x * scalar, y * scalar);
+
+  Point rotate90Ccw() => Point(-y, x);
+  Point rotate90Cw() => Point(y, -x);
+
+  @override
+  int compareTo(Point other) {
+    final cmpX = x.compareTo(other.x);
+    return cmpX != 0 ? cmpX : y.compareTo(other.y);
+  }
 
   @override
   bool operator ==(Object other) => other is Point && x == other.x && y == other.y;
