@@ -1,45 +1,41 @@
 import time
 
-from utils import readInput, ALL_DIRECTIONS
+from utils import readInput
 
-def loadInput(filename: str) -> dict[complex, int]:
-    lines = readInput(filename)
-    rolls: dict[complex, int] = {}
-    for y in range(len(lines)):
-        for x in range(len(lines[y])):
-            if lines[y][x] == "@":
-                rolls[complex(x, y)] = 1
-    return rolls
+def loadInput(filename: str) -> list[str]:
+    return readInput(filename)
 
-def accessible_roll(roll: complex, rolls: dict[complex, int], threshold: int) -> bool:
-    if sum([rolls.get(roll+dir, 0) for dir in ALL_DIRECTIONS.values()]) < threshold:
-        return True
-    return False
+def is_valid_period(barcode, k):
+    for i in range(k):        
+        group = {ch for ch in barcode[i::k] if ch != "?"}
+        if len(group) > 1: return False
+    return True
+    
+def part1(barcodes: list[str]):
+    minimum_instructions = 0
+    for barcode in barcodes:
+        for k in range(1, len(barcode)+1):
+            if is_valid_period(barcode, k):
+                minimum_instructions += k
+                break
+    print (f"🎄 Part 1: {minimum_instructions}", end='')
 
-def part1(rolls: dict[complex, int]):
-    accessibles = sum([accessible_roll(roll, rolls, 4) for roll in rolls.keys()])
-    print (f"🎄 Part 1: {accessibles}", end='')
-
-def part2(rolls: dict[complex, int]):
-    removed = 0
-    while True:
-        to_remove = [roll for roll in rolls.keys() if accessible_roll(roll, rolls, 4)]
-        if len(to_remove) == 0:
+def part2(barcodes: list[str]):
+    barcode = "".join(barcodes)
+    for k in range(1, len(barcode)+1):
+        if is_valid_period(barcode, k):  
+            print (f"🎄🎅 Part 2: {k}", end='')
             break
-        removed += len(to_remove)
-        for r in to_remove:
-            rolls.pop(r)
-    print (f"🎄🎅 Part 2: {removed}", end='')
 
 def main():
-    title = "Day 4: Printing Department"
+    title = "Day 4: Perilous Pier"
     sub = "❄ "*(len(title)//2+2)
 
     print()
     print(f" {title} ")
     print(sub)
     
-    inputs = loadInput("input_4.txt")
+    inputs = loadInput(r"..\..\dart\lib\inputs\2026\day04.txt")
     
     t0 = time.perf_counter()
     part1(inputs)
