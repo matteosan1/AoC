@@ -58,7 +58,7 @@ def part2(input: tuple) -> None:
     print (f"🎄🎅 Part 2: {n_squares}")
 
 def main():
-    title = "Day 3: Lobby"
+    title = "Day 3: Foggy Forest"
     sub = "❄ "*(len(title)//2-1+2)
 
     print()
