@@ -68,7 +68,7 @@ def main():
     print(sub)
 
     t0 = time.perf_counter()
-    inputs = loadInput("input_10.txt")
+    inputs = loadInput(r"..\..\dart\lib\inputs\2026\day10.txt")
     print ("Loding Time: {:.5f}".format(time.perf_counter()-t0))
 
     t0 = time.perf_counter()
