@@ -1,7 +1,7 @@
 import "dart:io";
 import "package:path/path.dart" as path;
 
-const String aocInputPath = r"lib\inputs\";
+const String aocInputPath = r"inputs\";
 
 T loadInput<T>(String filePath, T Function(String fileContent) parser) {
     try {
